@@ -10,6 +10,8 @@ Give your agent this prompt:
 
 > Read https://raw.githubusercontent.com/mehdidotesk73/custom-iphone-widgets/main/.agents/core/workflows/setup.md and guide me through it.
 
+It guides you through copying this template, installing Scriptable and adding your first widget. Progress is saved in your repo, so you can stop and continue in another session.
+
 Or follow [the setup steps](.agents/core/workflows/setup.md) yourself.
 
 ## How it works

@@ -11,11 +11,14 @@ Everything else is an optional part, added only when a requirement cannot be met
 ## Start of every session
 
 1. Read `.agents/custom/state.md` and `.agents/custom/project.md`.
-2. If `Role` is `template` but this repo is not `mehdidotesk73/custom-iphone-widgets`, this is a new copy: follow `.agents/core/workflows/setup.md`.
-3. If `Role` is `clone`, compare today's date with the two dates in `state.md`. Do the user's request first, then run whichever is 7 or more days old:
+2. If `Role` is `template` but this repo is not `mehdidotesk73/custom-iphone-widgets`, setup has not reached this branch. First look for an unmerged branch whose `state.md` says `clone`; if there is one, use its table and follow "Resuming" in `.agents/core/workflows/setup.md`. Otherwise this is a new copy: tell the user it needs setting up and guide them through that file, even if they did not ask. Check the repo name with `git remote get-url origin`.
+3. If `Role` is `clone`, check the Setup table in `state.md`:
+   - Every step `done` or `not needed`: setup is finished. Do not repeat it or bring it up, except to warn when the noted token expiry is within 2 weeks.
+   - Any step `pending`: follow "Resuming" in `.agents/core/workflows/setup.md`.
+4. If `Role` is `clone`, also compare today's date with the two dates in `state.md`. Do the user's request first, then run whichever is 7 or more days old:
    - `Last template sync`: `.agents/core/skills/update-from-template/SKILL.md`
    - `Last pattern review`: `.agents/core/workflows/pattern-review.md`
-4. If `Role` is `template`, read "Working on the template" below.
+5. If `Role` is `template`, ignore the Setup table and read "Working on the template" below.
 
 ## Where things live
 

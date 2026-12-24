@@ -58,7 +58,7 @@ git diff --binary <BASE> template/main -- AGENTS.md CLAUDE.md ':(glob).agents/co
 git diff --stat <BASE> template/main -- bootloader widgets
 ```
 
-Never merge these automatically. If the loader changed, tell the user what they would gain: taking it means pasting the loader into Scriptable again.
+Never merge these automatically. If the loader changed, tell the user what they would gain: taking it means pasting the loader into Scriptable again. If they agree, update `bootloader/loader.js` but keep this repo's `DEFAULT_REPO` and `DEFAULT_WIDGET`, and set `Loader running in Scriptable` in `state.md` back to `pending` until they confirm it works.
 
 ## Record
 
