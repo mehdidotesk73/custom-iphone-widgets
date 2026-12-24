@@ -27,6 +27,7 @@ Everything else is an optional part, added only when a requirement cannot be met
 | `.agents/core/` | Skills, workflows and patterns shared by every widget repo | The template. Clones receive updates by syncing |
 | `.agents/custom/` | This project's facts, state, and its own skills, workflows and patterns | This repo. Syncing never touches it |
 | `widgets/<widget-id>/` | One self-contained, shareable package per widget | This repo |
+| `docs/system.md`, `widgets/<widget-id>/README.md` | What the system does, how it is used, and where each feature is implemented | This repo, in the same pull request as the change |
 | `bootloader/loader.js` | The universal loader, pasted into Scriptable by hand | Rarely changes: every change means pasting again |
 
 If custom and core instructions disagree, custom wins. In a clone, put project-specific instructions in `.agents/custom/` rather than editing core, so that syncs stay free of conflicts.
@@ -39,6 +40,7 @@ Also check the matching folders in `.agents/custom/`.
 | --- | --- |
 | Set up a new widget repo or a new phone | `.agents/core/workflows/setup.md` |
 | Create or change a widget | `.agents/core/workflows/build-widget.md` |
+| Trace a problem, find your way around, or write a user manual | `docs/system.md`, then `.agents/core/workflows/system-docs.md` |
 | Share a widget, or install one someone shared | `.agents/core/skills/share-widget/SKILL.md` |
 | Solve a common widget problem | `.agents/core/patterns/README.md` |
 | Finish a checkpoint, or the weekly review is due | `.agents/core/workflows/pattern-review.md` |
@@ -48,6 +50,7 @@ Also check the matching folders in `.agents/custom/`.
 ## Rules
 
 - Change `main` only through a pull request that the user merges, even where GitHub does not enforce it. The only exception is setup, before `main` is protected, with the user's agreement.
+- Keep the system documentation true. Update it in the same pull request as any change to behavior, use or structure.
 - Never commit tokens or keys. They belong in the iOS Keychain.
 - `data.json` is private. Never commit it to a public repo or include it when sharing a widget. `data.example.json` holds invented data only.
 - Never send anything to the template repo without the user's explicit approval of the exact text.
