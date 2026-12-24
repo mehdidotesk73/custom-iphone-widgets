@@ -9,7 +9,7 @@ Facts about this repo that every session needs. Filled in during setup.
 
 ## Checkpoints
 
-Project-specific moments that should trigger a pattern review, in addition to those listed in `agents/core/workflows/pattern-review.md`.
+Project-specific moments that should trigger a pattern review, in addition to those listed in `.agents/core/workflows/pattern-review.md`.
 
 ## Preferences and decisions
 

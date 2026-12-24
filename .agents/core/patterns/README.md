@@ -9,6 +9,8 @@ Solutions to common widget problems. Read the ones that match the task.
 | [Live countdown](live-countdown.md) | Showing time until or since something |
 | [Local clock times](local-clock-times.md) | Events happen in other time zones |
 | [Refresh at the next change](refresh-at-next-change.md) | Content changes at known moments |
+| [Buttons that change the view](widget-buttons.md) | A widget has tabs, pages or toggles |
+| [Full-screen app view](app-view.md) | There is more to show than fits in a widget |
 | [Secrets in the Keychain](keychain-secrets.md) | A widget needs a token or API key |
 
 ## Format

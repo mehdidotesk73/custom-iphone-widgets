@@ -1,0 +1,80 @@
+# Setup
+
+Guide the user from the template to a working widget on their phone. Give one step at a time and wait for confirmation of each step only they can do. Skip steps already done.
+
+The user needs an iPhone, a GitHub account, and [Scriptable](https://apps.apple.com/app/scriptable/id1405459188) (free).
+
+## 1. Copy the template
+
+The user does this in a browser:
+
+1. Open <https://github.com/mehdidotesk73/custom-iphone-widgets>.
+2. Choose **Use this template > Create a new repository**. If the button is missing, the template setting is off in that repo; use GitHub's **Import a repository** page instead.
+3. Pick the visibility:
+   - **Private** if any widget will show personal data, such as a real itinerary. The phone then needs a token (step 3).
+   - **Public** if everything can be seen by anyone. No token needed.
+
+Do not fork: a fork of a public repo cannot be private.
+
+Then continue in a session opened on the new repo.
+
+## 2. Prepare the copy (agent)
+
+1. In `bootloader/loader.js`, set `DEFAULT_REPO` to the new `owner/name`.
+2. Delete `SUGGESTION_BOX.md`. Only the template keeps one.
+3. Replace `README.md` with a short description of the user's project.
+4. In `.agents/custom/state.md`, set `Role: clone` and set `Last pattern review` to today.
+5. Follow "Find the starting commit" in `.agents/core/skills/update-from-template/SKILL.md`. Record the commit it prints, and today as `Last template sync`.
+6. If the repo is public, add `widgets/*/data.json` to `.gitignore`.
+7. Ask what the first widget should show and fill in `.agents/custom/project.md`.
+8. Commit, and get the commit onto `main`, the branch the loader follows. If you can only push to another branch, ask the user to merge it.
+
+## 3. Create a token (private repos only)
+
+On GitHub: **Settings > Developer settings > Personal access tokens > Fine-grained tokens > Generate new token**. Choose **Only select repositories** and pick only this repo. Under repository permissions, set **Contents** to **Read-only**. Note the expiry date.
+
+The user must never paste the token into the chat, a script or the repo. The loader asks for it in the next step and keeps it in the iOS Keychain.
+
+## 4. Install the loader
+
+Have the user do this on the phone:
+
+1. Open `bootloader/loader.js` in the new repo on GitHub and copy the whole file.
+2. In Scriptable, tap **+**, paste, and name the script, for example "Widget Loader".
+3. Run it. For a private repo, paste the token when asked.
+4. Choose **Open** to see the full-screen view, or a preview size to see the widget.
+
+## 5. Add widgets to the Home Screen
+
+One loader script serves every widget. For each one:
+
+1. Touch and hold the Home Screen, add a **Scriptable** widget, and choose a size.
+2. Touch and hold the new widget and choose **Edit Widget**.
+3. Set **Script** to the loader and **When Interacting** to **Run Script**.
+4. Set **Parameter** to say which widget to show:
+
+| Parameter | Shows |
+| --- | --- |
+| empty | `DEFAULT_WIDGET` from the loader |
+| `travel-itinerary` | `widgets/travel-itinerary/` in this repo |
+| `travel-itinerary@some-branch` | The same widget from another branch |
+| `owner/repo/widgets/travel-itinerary` | A widget folder in another repo. Only for repos the user trusts: its code can read every key saved in Scriptable |
+
+As an alternative for several repos, keep one copy of the loader per repo, each with its own `DEFAULT_REPO`.
+
+Once the user confirms it shows, continue with `.agents/core/workflows/build-widget.md`.
+
+## If something goes wrong
+
+Running the loader inside Scriptable shows the error, and its log shows failed downloads.
+
+| Symptom | Likely cause |
+| --- | --- |
+| `GitHub returned 404` | `DEFAULT_REPO` still says `OWNER/REPO`, the Parameter is misspelled, the change is not on that branch, or the repo is private and no token is saved |
+| `GitHub returned 401` | The token expired or was pasted incompletely. Run the loader in the app and paste a new one |
+| `GitHub returned 403` | The token lacks read access to Contents, or GitHub is limiting requests |
+| "Tap to finish setup" | The widget needs a key. Tap it and answer the prompt |
+| Sample data instead of the user's own | There is no `data.json` on the branch being followed |
+| Buttons missing or not responding | They need Scriptable 1.8 and iOS 17 or later, and **When Interacting** set to **Run Script** |
+| Correct in the app, old on the Home Screen | iOS has not refreshed the widget yet. It picks the moment itself |
+| Update missing in the app right after a push | Public files can be served from GitHub's cache for about 5 minutes |

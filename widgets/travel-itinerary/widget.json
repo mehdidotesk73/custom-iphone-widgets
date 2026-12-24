@@ -1,0 +1,30 @@
+{
+  "name": "Travel itinerary",
+  "id": "travel-itinerary",
+  "version": "1.0.0",
+  "entry": "index.js",
+  "assets": ["app.html"],
+  "requiredKeychainKeys": [],
+  "dataSchema": {
+    "type": "object",
+    "required": ["title", "items"],
+    "properties": {
+      "title": { "type": "string" },
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["type", "title", "start"],
+          "properties": {
+            "type": { "enum": ["flight", "train", "car", "hotel", "food", "activity"] },
+            "title": { "type": "string" },
+            "place": { "type": "string" },
+            "start": { "type": "string", "description": "Local time with UTC offset: 2027-03-13T15:00+00:00. For a hotel, the check-in time" },
+            "end": { "type": "string", "description": "Same format. Omit for hotels, or the stay hides everything during it" },
+            "detail": { "type": "string", "description": "One short line, such as a gate or booking code" }
+          }
+        }
+      }
+    }
+  }
+}

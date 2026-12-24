@@ -40,4 +40,4 @@ Open a pull request against the template's `main` that only adds the entry to th
 - Without write access: use a fork.
 - If neither works: give the user the entry and this link, where GitHub will offer to create the fork for them: <https://github.com/mehdidotesk73/custom-iphone-widgets/edit/main/SUGGESTION_BOX.md>
 
-Add the pull request link to the pattern's file in `agents/custom/patterns/`.
+Add the pull request link to the pattern's file in `.agents/custom/patterns/`.
