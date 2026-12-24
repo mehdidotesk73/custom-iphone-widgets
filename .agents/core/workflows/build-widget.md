@@ -36,6 +36,7 @@ Each widget is a self-contained folder, `widgets/<widget-id>/`. Use lowercase le
 | --- | --- |
 | `widget.json` | Manifest: `name`, `id` (same as the folder), `version`, `entry` (`index.js`), and optionally `assets`, `requiredKeychainKeys`, `dataSchema` |
 | `index.js` | The only code entry point, for both the widget and the app view |
+| `README.md` | What the widget does, how to use it, and where each feature is implemented. See `.agents/core/workflows/system-docs.md` |
 | `app.html` | Optional full-screen interface. List it, and every file it uses, in `assets` |
 | `data.example.json` | Invented sample data, safe to share. Needed only if the widget reads data |
 | `data.json` | Optional. The user's own data. Private repos only, never shared |
@@ -87,9 +88,10 @@ Never call `Script.complete()`: the loader still has work to do. Let errors thro
    for f in widgets/<widget-id>/*.json; do node -e 'JSON.parse(require("fs").readFileSync(process.argv[1]))' "$f" || echo "$f"; done
    ```
    Scriptable is neither a browser nor Node. Confirm any API you are unsure of at `https://scriptable.app/docs/reference/<name>/`. The `@types/scriptable-ios` npm package may lag behind the app.
-4. **Push.** The phone follows the branch named in `.agents/custom/project.md`. For anything else, use a preview (see below).
-5. **Ask the user to look.** Running the loader in Scriptable offers the app view and previews for `DEFAULT_WIDGET`; for another widget, tap it on the Home Screen. Ask for a screenshot if the layout matters.
-6. **Repeat** until the user is happy. Record lasting preferences in `.agents/custom/project.md`.
+4. **Update the documentation** if behavior, use or structure changed, following `.agents/core/workflows/system-docs.md`.
+5. **Push.** The phone follows the branch named in `.agents/custom/project.md`. For anything else, use a preview (see below).
+6. **Ask the user to look.** Running the loader in Scriptable offers the app view and previews for `DEFAULT_WIDGET`; for another widget, tap it on the Home Screen. Ask for a screenshot if the layout matters.
+7. **Repeat** until the user is happy. Record lasting preferences in `.agents/custom/project.md`.
 
 ## Previewing a pull request
 

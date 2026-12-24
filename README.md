@@ -32,6 +32,7 @@ Ask your agent to share a widget. It gives you a message to send to a friend, wh
 
 - [`widgets/`](widgets): one self-contained folder per widget, starting with a travel itinerary
 - [`bootloader/`](bootloader): the loader to paste into Scriptable
+- [`docs/system.md`](docs/system.md): how the system works, how to use it, and where each part is implemented
 - [`AGENTS.md`](AGENTS.md): entry point for agents
 - [`.agents/core/`](.agents/core): instructions, skills and patterns that copies keep in sync with this template
 - [`.agents/custom/`](.agents/custom): instructions specific to one project

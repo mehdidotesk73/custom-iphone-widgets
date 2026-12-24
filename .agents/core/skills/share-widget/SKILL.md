@@ -9,7 +9,7 @@ A widget travels as one message. The sender's agent writes it; the receiver past
 
 ## Sending
 
-1. **Collect** `widget.json`, `index.js`, each file in `assets`, and `data.example.json`. Nothing else. Never read from, quote or include `data.json`, `.env` files, or any key or token.
+1. **Collect** `widget.json`, `index.js`, `README.md`, each file in `assets`, and `data.example.json`. Nothing else. Never read from, quote or include `data.json`, `.env` files, or any key or token.
 2. **Check every collected file** for personal details: names, addresses, booking codes, private URLs, keys, and real data copied into the sample. Move anything found into `data.json` or the Keychain before going on. Confirm that the widget works with `data.example.json` alone and that `requiredKeychainKeys` is complete.
 3. **Choose how the files travel:**
    - **Source link**, if the repo is public. Use the full commit id, so the receiver gets exactly what was checked: `https://github.com/<owner>/<repo>/tree/<commit>/widgets/<widget-id>`
@@ -42,6 +42,8 @@ Files:
 <contents>
 ===== index.js
 <contents>
+===== README.md
+<contents>
 ===== data.example.json
 <contents>
 ===== end
@@ -62,4 +64,4 @@ Finish by giving the user:
 - the steps to add the widget, from step 5 of `.agents/core/workflows/setup.md`
 - any keys the app will ask for, and where to get them
 
-Record the widget and where it came from in `.agents/custom/project.md`.
+Record the widget and where it came from in `.agents/custom/project.md`, and add it to the list in `docs/system.md`.
