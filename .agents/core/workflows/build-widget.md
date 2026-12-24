@@ -95,7 +95,7 @@ Never call `Script.complete()`: the loader still has work to do. Let errors thro
 
 Every pull request can have its own widget, next to the live one. Nothing needs to be set up on GitHub.
 
-1. Open a pull request for the change, if the user agrees to one, and subscribe to it as described in `AGENTS.md`.
+1. Open a pull request for the change and subscribe to it as described in `AGENTS.md`.
 2. Give the user the exact Parameter: `<widget-id>@pr-<number>`. They either add another Scriptable widget with it or change the number on an existing preview widget. Scripts cannot add or remove Home Screen widgets.
 3. After each push, ask them to tap **↻ PR <number>** on the widget. It loads the newest version without waiting for iOS.
 4. After merging or closing, tell the user to remove the preview widget or reuse it. GitHub keeps closed pull requests, so it would go on showing the last version.

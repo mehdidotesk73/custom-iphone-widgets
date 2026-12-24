@@ -65,6 +65,8 @@ Give each feature or change its own branch and pull request, so it can be previe
 
 ## Pull requests and checks
 
+The user has given standing permission to open pull requests in this repo. Open one as soon as a feature or change is ready for review, without asking. This does not cover other repos: a suggestion to the template still needs approval each time.
+
 Whenever you open a pull request, or start GitHub checks by pushing to one, subscribe to its activity right away, without asking. Notifications then bring reviews, comments and check results to you.
 
 - Use the tool your environment has for this, such as `subscribe_pr_activity` in Claude Code cloud sessions. If there is none, say so and check the status when the user next writes, rather than polling in a loop.
