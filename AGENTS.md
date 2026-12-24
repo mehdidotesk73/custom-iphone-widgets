@@ -1,0 +1,63 @@
+# Agent instructions
+
+This repo builds iPhone widgets as plain JavaScript that runs in the free Scriptable app. A small loader on the phone downloads the widget from GitHub, so pushing to the branch the loader follows updates the phone.
+
+## Core principle: build the least that works
+
+Build the simplest, lightest solution that meets the requirements the user has stated. If a widget alone is enough, build only the widget: no app view, no buttons, no backend.
+
+Everything else is an optional part, added only when a requirement cannot be met without it. When that happens, name the requirement and the part, and get the user's agreement before adding it. Do not add or suggest parts for what might be wanted later. `.agents/core/workflows/build-widget.md` lists the parts in order.
+
+## Start of every session
+
+1. Read `.agents/custom/state.md` and `.agents/custom/project.md`.
+2. If `Role` is `template` but this repo is not `mehdidotesk73/custom-iphone-widgets`, setup has not reached this branch. First look for an unmerged branch whose `state.md` says `clone`; if there is one, use its table and follow "Resuming" in `.agents/core/workflows/setup.md`. Otherwise this is a new copy: tell the user it needs setting up and guide them through that file, even if they did not ask. Check the repo name with `git remote get-url origin`.
+3. If `Role` is `clone`, check the Setup table in `state.md`:
+   - Every step `done` or `not needed`: setup is finished. Do not repeat it or bring it up, except to warn when the noted token expiry is within 2 weeks.
+   - Any step `pending`: follow "Resuming" in `.agents/core/workflows/setup.md`.
+4. If `Role` is `clone`, also compare today's date with the two dates in `state.md`. Do the user's request first, then run whichever is 7 or more days old:
+   - `Last template sync`: `.agents/core/skills/update-from-template/SKILL.md`
+   - `Last pattern review`: `.agents/core/workflows/pattern-review.md`
+5. If `Role` is `template`, ignore the Setup table and read "Working on the template" below.
+
+## Where things live
+
+| Path | Contents | Who changes it |
+| --- | --- | --- |
+| `.agents/core/` | Skills, workflows and patterns shared by every widget repo | The template. Clones receive updates by syncing |
+| `.agents/custom/` | This project's facts, state, and its own skills, workflows and patterns | This repo. Syncing never touches it |
+| `widgets/<widget-id>/` | One self-contained, shareable package per widget | This repo |
+| `bootloader/loader.js` | The universal loader, pasted into Scriptable by hand | Rarely changes: every change means pasting again |
+
+If custom and core instructions disagree, custom wins. In a clone, put project-specific instructions in `.agents/custom/` rather than editing core, so that syncs stay free of conflicts.
+
+## What to read when
+
+Also check the matching folders in `.agents/custom/`.
+
+| Task | Read |
+| --- | --- |
+| Set up a new widget repo or a new phone | `.agents/core/workflows/setup.md` |
+| Create or change a widget | `.agents/core/workflows/build-widget.md` |
+| Share a widget, or install one someone shared | `.agents/core/skills/share-widget/SKILL.md` |
+| Solve a common widget problem | `.agents/core/patterns/README.md` |
+| Finish a checkpoint, or the weekly review is due | `.agents/core/workflows/pattern-review.md` |
+| Offer a pattern to the template | `.agents/core/skills/suggest-pattern/SKILL.md` |
+| Pull template updates | `.agents/core/skills/update-from-template/SKILL.md` |
+
+## Rules
+
+- Change `main` only through a pull request that the user merges, even where GitHub does not enforce it. The only exception is setup, before `main` is protected, with the user's agreement.
+- Never commit tokens or keys. They belong in the iOS Keychain.
+- `data.json` is private. Never commit it to a public repo or include it when sharing a widget. `data.example.json` holds invented data only.
+- Never send anything to the template repo without the user's explicit approval of the exact text.
+- You cannot see the phone. Say a widget works on the device only after the user confirms it.
+
+## Working on the template
+
+Applies only when `Role` is `template`.
+
+- Everything in `.agents/core/` reaches every clone, so keep it general. Keep `.agents/custom/` as blank starting forms.
+- Clones add suggestions to `SUGGESTION_BOX.md`. Handle them with `.agents/core/workflows/triage-suggestions.md`.
+- This repo is public, so widgets here ship only `data.example.json`.
+- Clones read the `main` branch. Changes reach them only once merged there.
