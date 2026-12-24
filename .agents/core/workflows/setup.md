@@ -28,7 +28,7 @@ Reopen only the affected row, by setting it back to `pending`:
 | --- | --- |
 | New phone | Loader running in Scriptable, and First widget on the Home Screen |
 | Token expired, or expires within 2 weeks | GitHub token created |
-| Repo changed from public to private | GitHub token created |
+| Repo changed between public and private | GitHub token created, and `main` protected |
 | User agrees to install a newer loader | Loader running in Scriptable |
 
 ## 1. Copy the template
@@ -55,6 +55,15 @@ Then continue in a session opened on the new repo.
 6. If the repo is public, add `widgets/*/data.json` to `.gitignore`.
 7. Ask what the first widget should show and fill in `.agents/custom/project.md`.
 8. Set `Repo prepared` to done. Commit, and get the commit onto `main`, the branch the loader follows. If you can only push to another branch, ask the user to merge it.
+
+### Protect `main`
+
+Whatever is on `main` runs on the phone, so guard it. Guide the user through both settings, after the commit above is on `main`, then record the step.
+
+1. **Protect the branch.** Available on public repos, and on private repos with a paid GitHub plan. In **Settings > Rules > Rulesets**, create an active branch ruleset for the default branch with **Require a pull request before merging** and **Block force pushes**. Leave required approvals at 0 when working alone: people cannot approve their own pull requests.
+2. **Limit who can open pull requests.** In **Settings > General**, set the **Pull requests** option to **Collaborators only**. This matters most for public repos.
+
+On a private repo without a paid plan, skip the first and note that in the Setup table. Agents then hold to the same rule themselves: change `main` only through pull requests the user merges.
 
 ## 3. Create a token (private repos only)
 

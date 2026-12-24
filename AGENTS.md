@@ -47,6 +47,7 @@ Also check the matching folders in `.agents/custom/`.
 
 ## Rules
 
+- Change `main` only through a pull request that the user merges, even where GitHub does not enforce it. The only exception is setup, before `main` is protected, with the user's agreement.
 - Never commit tokens or keys. They belong in the iOS Keychain.
 - `data.json` is private. Never commit it to a public repo or include it when sharing a widget. `data.example.json` holds invented data only.
 - Never send anything to the template repo without the user's explicit approval of the exact text.

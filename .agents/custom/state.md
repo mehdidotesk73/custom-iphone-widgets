@@ -15,6 +15,7 @@ Status is `pending`, `done YYYY-MM-DD` or `not needed`. How to use this table: `
 | Step | Status | Notes |
 | --- | --- | --- |
 | Repo prepared | pending | |
+| `main` protected | pending | |
 | GitHub token created | pending | Expiry date: |
 | Loader running in Scriptable | pending | Loader commit: |
 | First widget on the Home Screen | pending | |
