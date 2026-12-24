@@ -1,0 +1,50 @@
+# Agent instructions
+
+This repo builds iPhone widgets as plain JavaScript that runs in the free Scriptable app. A small loader on the phone downloads the widget from GitHub, so pushing to the branch the loader follows updates the phone.
+
+## Start of every session
+
+1. Read `agents/custom/state.md` and `agents/custom/project.md`.
+2. If `Role` is `template` but this repo is not `mehdidotesk73/custom-iphone-widgets`, this is a new copy: follow `agents/core/workflows/setup.md`.
+3. If `Role` is `clone`, compare today's date with the two dates in `state.md`. Do the user's request first, then run whichever is 7 or more days old:
+   - `Last template sync`: `agents/core/skills/update-from-template/SKILL.md`
+   - `Last pattern review`: `agents/core/workflows/pattern-review.md`
+4. If `Role` is `template`, read "Working on the template" below.
+
+## Where things live
+
+| Path | Contents | Who changes it |
+| --- | --- | --- |
+| `agents/core/` | Skills, workflows and patterns shared by every widget repo | The template. Clones receive updates by syncing |
+| `agents/custom/` | This project's facts, state, and its own skills, workflows and patterns | This repo. Syncing never touches it |
+| `widgets/<name>/` | `widget.js` (code) and `data.json` (content) | This repo |
+| `loader/` | Scripts pasted into Scriptable by hand | Rarely changes: every change means pasting again |
+
+If custom and core instructions disagree, custom wins. In a clone, put project-specific instructions in `agents/custom/` rather than editing core, so that syncs stay free of conflicts.
+
+## What to read when
+
+Also check the matching folders in `agents/custom/`.
+
+| Task | Read |
+| --- | --- |
+| Set up a new widget repo or a new phone | `agents/core/workflows/setup.md` |
+| Create or change a widget | `agents/core/workflows/build-widget.md` |
+| Solve a common widget problem | `agents/core/patterns/README.md` |
+| Finish a checkpoint, or the weekly review is due | `agents/core/workflows/pattern-review.md` |
+| Offer a pattern to the template | `agents/core/skills/suggest-pattern/SKILL.md` |
+| Pull template updates | `agents/core/skills/update-from-template/SKILL.md` |
+
+## Rules
+
+- Never commit tokens. In a public repo, never commit personal data either: real itineraries, addresses, booking codes.
+- Never send anything to the template repo without the user's explicit approval of the exact text.
+- You cannot see the phone. Say a widget works on the device only after the user confirms it.
+
+## Working on the template
+
+Applies only when `Role` is `template`.
+
+- Everything in `agents/core/` reaches every clone, so keep it general. Keep `agents/custom/` as blank starting forms.
+- Clones add suggestions to `SUGGESTION_BOX.md`. Handle them with `agents/core/workflows/triage-suggestions.md`.
+- Clones read the `main` branch. Changes reach them only once merged there.
