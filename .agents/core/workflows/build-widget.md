@@ -1,5 +1,33 @@
 # Build or change a widget
 
+## Choose the parts
+
+Start at the top and stop at the first row that meets every stated requirement. Each part works without the ones below it.
+
+| Part | Add it only when |
+| --- | --- |
+| Widget: `widget.json` and `index.js` | Always. Often this is all that is needed |
+| `data.json` | The content changes separately from the code |
+| Buttons | The user must change something without leaving the Home Screen |
+| App view | Something does not fit in a widget, or needs typing, drawing or a login |
+| Cloud relay | Several people or phones must share something |
+| Sign-in | Invite codes are not enough to say who someone is |
+| End-to-end encryption | People send each other private content through the relay |
+
+A complete widget can be this small:
+
+```json
+{ "name": "Hello", "id": "hello", "version": "1.0.0", "entry": "index.js" }
+```
+
+```js
+const widget = new ListWidget();
+widget.addText("Hello");
+await host.show(widget);
+```
+
+When requirements grow, add only the next part needed. When a part is no longer needed, remove it.
+
 ## Package
 
 Each widget is a self-contained folder, `widgets/<widget-id>/`. Use lowercase letters, digits and hyphens for the id.
@@ -9,8 +37,8 @@ Each widget is a self-contained folder, `widgets/<widget-id>/`. Use lowercase le
 | `widget.json` | Manifest: `name`, `id` (same as the folder), `version`, `entry` (`index.js`), and optionally `assets`, `requiredKeychainKeys`, `dataSchema` |
 | `index.js` | The only code entry point, for both the widget and the app view |
 | `app.html` | Optional full-screen interface. List it, and every file it uses, in `assets` |
-| `data.example.json` | Invented sample data, safe to share |
-| `data.json` | The user's own data. Private repos only, never shared |
+| `data.example.json` | Invented sample data, safe to share. Needed only if the widget reads data |
+| `data.json` | Optional. The user's own data. Private repos only, never shared |
 
 - `requiredKeychainKeys` lists keys the user types in: `[{ "key": "my-widget_api_key", "label": "Example API key" }]`. The loader prompts for missing ones in the app.
 - `dataSchema` is a JSON Schema for `data.json`. Agents use it to write valid data.
@@ -24,7 +52,7 @@ Each widget is a self-contained folder, `widgets/<widget-id>/`. Use lowercase le
 | --- | --- |
 | `host.isApp` | `true` for the full-screen app view; `false` when rendering a widget, including previews in the app |
 | `host.family` | Widget size, such as `medium`. Use this, not `config.widgetFamily`, so previews work |
-| `await host.show(widget)` | Displays the finished `ListWidget`, and makes a tap open the app view unless `widget.url` is set |
+| `await host.show(widget)` | Displays the finished `ListWidget`, or a preview of it in the app. A tap opens the app view, or that preview if there is none, unless `widget.url` is set |
 | `await host.readData()` | Parsed `data.json`, or `data.example.json` if there is none |
 | `await host.readText(name)` | Any other text file in the package |
 | `host.readState()`, `host.writeState(object)` | Small saved state, separate for each widget and branch |
@@ -41,17 +69,17 @@ Never call `Script.complete()`: the loader still has work to do. Let errors thro
 - For in-place changes use `addButton`, `addToggle` and `addRefreshButton`, following `.agents/core/patterns/widget-buttons.md`.
 - Never prompt or start a login. If something is missing, show a short message; tapping opens the app.
 
-**App** (`host.isApp` is `true`), opened by tapping the widget:
+**App** (`host.isApp` is `true`), optional, opened by tapping the widget. Without one, ignore `host.isApp`:
 
 - Present a `UITable`, or a `WebView` with `await webView.present(true)`. Put a complex interface in `app.html`, following `.agents/core/patterns/app-view.md`.
 - Run all logins, browser redirects and credential prompts here, and store tokens in `Keychain`.
 - For a browser login, use `Safari.open()` with `host.appUrl` as the return address. The script starts again on return, with the provider's values in `args.queryParameters`. Some providers accept only `https` return addresses; Scriptable's `https://open.scriptable.app/run/<script name>` links exist for that.
 
-`widgets/travel-itinerary/` is a working example of all of this. Start from it, and check `.agents/core/patterns/README.md` before inventing a solution.
+`widgets/travel-itinerary/` is a working example with data, buttons and an app view. Copy only the parts the new widget needs, and check `.agents/core/patterns/README.md` before inventing a solution.
 
 ## Loop
 
-1. **Agree on the change.** For a new widget, settle what it shows, its size, what tapping it opens, and where the data comes from.
+1. **Agree on the change.** For a new widget, settle what it shows, its size, and where the data comes from. Then choose the fewest parts that cover it.
 2. **Edit.** For content changes, edit only `data.json`, following `dataSchema`.
 3. **Check** that the files parse:
    ```sh

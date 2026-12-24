@@ -2,6 +2,12 @@
 
 This repo builds iPhone widgets as plain JavaScript that runs in the free Scriptable app. A small loader on the phone downloads the widget from GitHub, so pushing to the branch the loader follows updates the phone.
 
+## Core principle: build the least that works
+
+Build the simplest, lightest solution that meets the requirements the user has stated. If a widget alone is enough, build only the widget: no app view, no buttons, no backend.
+
+Everything else is an optional part, added only when a requirement cannot be met without it. When that happens, name the requirement and the part, and get the user's agreement before adding it. Do not add or suggest parts for what might be wanted later. `.agents/core/workflows/build-widget.md` lists the parts in order.
+
 ## Start of every session
 
 1. Read `.agents/custom/state.md` and `.agents/custom/project.md`.

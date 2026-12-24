@@ -88,7 +88,7 @@ Supabase's publishable key is meant to be public, so access must be enforced in 
 
 The simpler-looking choice, Supabase sign-in, has a trap here. The widget and the app view are separate programs sharing one login, and Supabase refresh tokens are single-use: reuse outside a short grace period can end the session. Users would appear to be signed out at random.
 
-The trade-offs of invite codes: anyone holding a code can join until the room is full, so close rooms once everyone has joined. Live channels are protected only by a hard-to-guess name, so send no message text through them, only "changed" notices and strokes. If strokes need to be private too, add real sign-in and Supabase private channels.
+The trade-offs of invite codes: anyone holding a code can join until the room is full, so close rooms once everyone has joined. Live channels are protected only by a hard-to-guess name, so send no message text through them, only "changed" notices and strokes. If strokes need to be private too, add real sign-in and Supabase private channels. With sign-in, only the app view may hold the session.
 
 ### Alerts
 
@@ -121,6 +121,7 @@ If all three pass, build tic-tac-toe first. It is the smallest feature that uses
 ## Decisions
 
 - **Path 3 is adopted.** Path 2 is considered only if a need appears.
+- **It is an optional part.** A widget uses the relay only if its requirements include sharing between phones.
 - **Widget delay is acceptable for now.** No separate alert channel is planned.
 - **The widget's builder provides the database.** Players never need a Supabase account: they install the widget, then start a game or enter an invite code.
 
@@ -129,7 +130,7 @@ What builder-provided means in practice:
 - The project address and publishable key ship inside the widget package, so an installed copy works at once. The publishable key is designed to be public. The secret key never leaves the builder.
 - The `share-widget` skill currently excludes every key. When the first multiplayer widget is built, it needs an exception for the publishable key only.
 - Everyone who installs the widget, including people it is passed on to, uses the builder's quota. Limit room creation and delete old rooms automatically.
-- The builder can read what players store, including messages. Say so in the widget.
+- The builder can read whatever players store unless it is encrypted. For private content, such as messages, use end-to-end encryption as described in `.agents/core/patterns/end-to-end-encryption.md`. Games do not need it.
 - One Supabase project can serve several of the builder's widgets.
 - Keep the database setup script in the widget package, so someone who wants to run their own copy can.
 

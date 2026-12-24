@@ -153,7 +153,7 @@ function appUrl() {
 
 async function show(widget) {
   if (!widget.url) widget.url = appUrl();
-  if (preview) await widget[`present${preview}`]();
+  if (config.runsInApp) await widget[`present${preview ?? "Medium"}`](); // widgets without an app view
   else Script.setWidget(widget);
 }
 
@@ -176,7 +176,7 @@ async function run(read) {
   const host = {
     dir: filesDir,
     appUrl: appUrl(),
-    family: preview ? preview.toLowerCase() : config.widgetFamily,
+    family: preview ? preview.toLowerCase() : config.widgetFamily ?? "medium",
     isApp: config.runsInApp && !preview,
     show,
     readText: read,
