@@ -1,6 +1,6 @@
 # Cross-device communication: evaluation and recommendation
 
-Date: 2026-12-24. Status: proposed. Nothing here has been built or tried on a phone.
+Date: 2026-12-24. Status: approach accepted. Nothing here has been built or tried on a phone.
 
 ## Recommendation
 
@@ -118,10 +118,20 @@ Three small checks on two real phones, cheapest first. Any failure would change 
 
 If all three pass, build tic-tac-toe first. It is the smallest feature that uses every part, then messaging, then the whiteboard.
 
-## Open decisions
+## Decisions
 
-- **Who owns the backend?** Widgets from this template are meant to be independent. The natural fit is that whoever creates a game owns the Supabase project and invites others, but the invite must then carry the project address as well as the room code.
-- **Is a delay of up to an hour on the opponent's widget acceptable?** If not, settle [Alerts](#alerts) before building.
+- **Path 3 is adopted.** Path 2 is considered only if a need appears.
+- **Widget delay is acceptable for now.** No separate alert channel is planned.
+- **The widget's builder provides the database.** Players never need a Supabase account: they install the widget, then start a game or enter an invite code.
+
+What builder-provided means in practice:
+
+- The project address and publishable key ship inside the widget package, so an installed copy works at once. The publishable key is designed to be public. The secret key never leaves the builder.
+- The `share-widget` skill currently excludes every key. When the first multiplayer widget is built, it needs an exception for the publishable key only.
+- Everyone who installs the widget, including people it is passed on to, uses the builder's quota. Limit room creation and delete old rooms automatically.
+- The builder can read what players store, including messages. Say so in the widget.
+- One Supabase project can serve several of the builder's widgets.
+- Keep the database setup script in the widget package, so someone who wants to run their own copy can.
 
 ## Sources
 
