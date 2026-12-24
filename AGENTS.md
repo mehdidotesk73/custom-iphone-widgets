@@ -53,6 +53,16 @@ Also check the matching folders in `.agents/custom/`.
 - Never send anything to the template repo without the user's explicit approval of the exact text.
 - You cannot see the phone. Say a widget works on the device only after the user confirms it.
 
+## Branches
+
+Give each feature or change its own branch and pull request, so it can be previewed, merged or dropped alone.
+
+- **Normally, branch from the latest `main`.** Features stay independent of each other.
+- **Branch from another branch only when the work needs changes that are not merged yet.** Open its pull request against that branch and say so in the description. Once the first one is merged, bring in `main` and point the pull request at `main`.
+- Do not add unrelated work to an open branch. Fixes and review changes for the same feature belong on it.
+- Never continue on a branch whose pull request is merged. Start again from `main`.
+- If the environment allows only one branch, finish and merge one feature before starting the next, or ask the user for permission to create more.
+
 ## Pull requests and checks
 
 Whenever you open a pull request, or start GitHub checks by pushing to one, subscribe to its activity right away, without asking. Notifications then bring reviews, comments and check results to you.
