@@ -87,7 +87,9 @@ Never call `Script.complete()`: the loader still has work to do. Let errors thro
    for f in widgets/<widget-id>/*.json; do node -e 'JSON.parse(require("fs").readFileSync(process.argv[1]))' "$f" || echo "$f"; done
    ```
    Scriptable is neither a browser nor Node. Confirm any API you are unsure of at `https://scriptable.app/docs/reference/<name>/`. The `@types/scriptable-ios` npm package may lag behind the app.
-4. **Push.** The phone follows the branch named in `.agents/custom/project.md`. For any other branch, the user can either merge it or preview it by setting the widget's Parameter to `<widget-id>@<branch>`.
+4. **Push.** The phone follows the branch named in `.agents/custom/project.md`. If the Setup table shows a preview widget, open a pull request for the change: the preview widget follows it, and merging makes it live. Otherwise, the user can merge the branch or set the widget's Parameter to `<widget-id>@<branch>`.
+
+   A preview has its own saved state and saved files, but not its own online services: a preview of a multiplayer widget uses the same database as the live one.
 5. **Ask the user to look.** Running the loader in Scriptable offers the app view and previews for `DEFAULT_WIDGET`; for another widget, tap it on the Home Screen. Ask for a screenshot if the layout matters.
 6. **Repeat** until the user is happy. Record lasting preferences in `.agents/custom/project.md`.
 

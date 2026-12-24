@@ -27,6 +27,7 @@ Everything else is an optional part, added only when a requirement cannot be met
 | `.agents/core/` | Skills, workflows and patterns shared by every widget repo | The template. Clones receive updates by syncing |
 | `.agents/custom/` | This project's facts, state, and its own skills, workflows and patterns | This repo. Syncing never touches it |
 | `widgets/<widget-id>/` | One self-contained, shareable package per widget | This repo |
+| `.github/workflows/preview.yml` | Keeps the `preview` branch on the latest open pull request, for the preview widget | Rarely changes |
 | `bootloader/loader.js` | The universal loader, pasted into Scriptable by hand | Rarely changes: every change means pasting again |
 
 If custom and core instructions disagree, custom wins. In a clone, put project-specific instructions in `.agents/custom/` rather than editing core, so that syncs stay free of conflicts.

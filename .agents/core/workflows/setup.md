@@ -92,7 +92,26 @@ One loader script serves every widget. For each one:
 
 As an alternative for several repos, keep one copy of the loader per repo, each with its own `DEFAULT_REPO`.
 
-Once the user confirms it shows, record the step. Setup is then finished. Continue with `.agents/core/workflows/build-widget.md`.
+Once the user confirms it shows, record the step.
+
+## 6. Add a preview widget (optional)
+
+Offer this, and record `not needed` if the user declines. It puts a second widget on the Home Screen that shows changes before they are merged:
+
+| Widget | Parameter | Shows |
+| --- | --- | --- |
+| Live | `<widget-id>` | `main` |
+| Preview | `<widget-id>@preview` | The most recently updated open pull request, or `main` if none is open |
+
+`.github/workflows/preview.yml` keeps the `preview` branch up to date, so the Parameter never changes.
+
+1. Check that the `preview` branch exists. The workflow creates it at the first push to `main` or the first pull request. If it does not appear, look at the repo's **Actions** tab.
+2. Have the user add a second Scriptable widget as in step 5, with the preview Parameter.
+3. Once they confirm it shows, record the step.
+
+If the user declines, delete the workflow file. Any branch can still be shown with `<widget-id>@<branch>`.
+
+Setup is then finished. Continue with `.agents/core/workflows/build-widget.md`.
 
 ## If something goes wrong
 
@@ -104,6 +123,7 @@ Running the loader inside Scriptable shows the error, and its log shows failed d
 | `GitHub returned 401` | The token expired or was pasted incompletely. Run the loader in the app and paste a new one |
 | `GitHub returned 403` | The token lacks read access to Contents, or GitHub is limiting requests |
 | "Tap to finish setup" | The widget needs a key. Tap it and answer the prompt |
+| Preview widget shows the wrong version | Another pull request was updated more recently, or the Preview run failed in the **Actions** tab |
 | Sample data instead of the user's own | There is no `data.json` on the branch being followed |
 | Buttons missing or not responding | They need Scriptable 1.8 and iOS 17 or later, and **When Interacting** set to **Run Script** |
 | Correct in the app, old on the Home Screen | iOS has not refreshed the widget yet. It picks the moment itself |

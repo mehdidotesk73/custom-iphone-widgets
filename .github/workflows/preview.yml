@@ -1,0 +1,35 @@
+# Keeps the `preview` branch on the most recently updated open pull request, or on the default branch if none is open.
+# A phone widget with the Parameter `<widget-id>@preview` then always shows the version under review.
+name: Preview
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pull-requests: read
+concurrency: preview
+jobs:
+  update:
+    if: ${{ !github.event.repository.is_template }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Point preview at the latest version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          # Pull requests from forks are skipped: their code must not reach the phone.
+          sha=$(gh api "repos/$REPO/pulls?state=open&sort=updated&direction=desc&per_page=100" \
+            --jq '[.[] | select(.head.repo.full_name == env.REPO)][0].head.sha // empty')
+          if [ -z "$sha" ]; then
+            sha=$(gh api "repos/$REPO/commits/$DEFAULT_BRANCH" --jq .sha)
+          fi
+          if gh api "repos/$REPO/branches/preview" --silent 2>/dev/null; then
+            gh api -X PATCH "repos/$REPO/git/refs/heads/preview" -f sha="$sha" -F force=true --silent
+          else
+            gh api -X POST "repos/$REPO/git/refs" -f ref=refs/heads/preview -f sha="$sha" --silent
+          fi
+          echo "preview is now at $sha"
