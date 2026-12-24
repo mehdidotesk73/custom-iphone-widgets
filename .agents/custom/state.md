@@ -18,4 +18,3 @@ Status is `pending`, `done YYYY-MM-DD` or `not needed`. How to use this table: `
 | GitHub token created | pending | Expiry date: |
 | Loader running in Scriptable | pending | Loader commit: |
 | First widget on the Home Screen | pending | |
-| Preview widget on the Home Screen (optional) | pending | |

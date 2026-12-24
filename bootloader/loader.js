@@ -2,8 +2,9 @@
 //
 // A widget's Parameter (long-press > Edit Widget) selects what to show:
 //   travel-itinerary                     widgets/travel-itinerary in DEFAULT_REPO
+//   travel-itinerary@pr-12               the same, from pull request 12, with a refresh button
 //   travel-itinerary@my-branch           the same, from another branch
-//   owner/repo/widgets/travel-itinerary  a widget folder in another repo (also accepts @branch)
+//   owner/repo/widgets/travel-itinerary  a widget folder in another repo (also accepts @pr-12 and @branch)
 const DEFAULT_REPO = "OWNER/REPO";
 const DEFAULT_WIDGET = "travel-itinerary"; // used when Parameter is empty or the script is run directly
 
@@ -23,14 +24,16 @@ function parseSource(text) {
   const [location, branch = "main"] = String(text).trim().split("@");
   const parts = location.split("/");
   const valid = [...parts, ...branch.split("/")].every((part) => /^[\w.-]+$/.test(part) && !/^\.+$/.test(part));
-  if (!valid || parts.length === 2) throw new Error(`"${text}" is not a widget. Use name, name@branch or owner/repo/folder`);
+  if (!valid || parts.length === 2) throw new Error(`"${text}" is not a widget. Use name, name@pr-12, name@branch or owner/repo/folder`);
   const local = parts.length === 1;
   const repo = local ? DEFAULT_REPO : parts.slice(0, 2).join("/");
   const path = local ? `widgets/${location.toLowerCase()}` : parts.slice(2).join("/");
-  const id = `${repo}/${path}@${branch}`;
+  const pr = branch.match(/^pr-(\d+)$/i)?.[1];
+  const ref = pr ? `refs/pull/${pr}/head` : `refs/heads/${branch}`; // GitHub keeps a ref for every pull request
+  const id = `${repo}/${path}@${ref}`;
   let hash = 0x811c9dc5; // FNV-1a
   for (const char of id) hash = Math.imul(hash ^ char.charCodeAt(0), 0x01000193) >>> 0;
-  return { repo, path, branch, id, param: `${local ? location.toLowerCase() : location}@${branch}`, key: `${path.split("/").pop()}-${hash.toString(16)}` };
+  return { repo, path, ref, pr, id, param: `${local ? location.toLowerCase() : location}@${branch}`, key: `${path.split("/").pop()}-${hash.toString(16)}` };
 }
 
 // ---- Files ----
@@ -39,10 +42,12 @@ async function download(name, binary = false) {
   if (offline) throw new Error(`Offline: ${name} was not downloaded`);
   const path = `${source.path}/${name}`;
   const token = Keychain.contains(tokenKey) ? Keychain.get(tokenKey) : null;
-  const request = new Request(token
-    ? `https://api.github.com/repos/${source.repo}/contents/${path}?ref=${encodeURIComponent(source.branch)}`
-    : `https://raw.githubusercontent.com/${source.repo}/refs/heads/${source.branch}/${path}`);
-  if (token) request.headers = { Authorization: `Bearer ${token}`, Accept: "application/vnd.github.raw+json" };
+  // Raw files can be 5 minutes old. The API is fresher but limits requests without a token, so only previews use it then.
+  const useApi = token || source.pr;
+  const request = new Request(useApi
+    ? `https://api.github.com/repos/${source.repo}/contents/${path}?ref=${encodeURIComponent(source.ref)}&t=${Date.now()}`
+    : `https://raw.githubusercontent.com/${source.repo}/${source.ref}/${path}`);
+  if (useApi) request.headers = { Accept: "application/vnd.github.raw+json", ...(token && { Authorization: `Bearer ${token}` }) };
   request.timeoutInterval = 10;
   let body;
   try {
@@ -52,7 +57,7 @@ async function download(name, binary = false) {
     throw error;
   }
   const status = request.response.statusCode;
-  if (status !== 200) throw Object.assign(new Error(`GitHub returned ${status} for ${path} (${source.repo}@${source.branch})`), { status });
+  if (status !== 200) throw Object.assign(new Error(`GitHub returned ${status} for ${path} (${source.repo}, ${source.ref})`), { status });
   return body;
 }
 
@@ -112,11 +117,12 @@ async function askSecret(title, message, key) {
   return Boolean(value);
 }
 
-// Any web page can open a scriptable:// link, so code from an unfamiliar repo needs a yes first.
+// Any web page can open a scriptable:// link, so unfamiliar code needs a yes first.
+// That includes pull requests, which strangers can open on a public repo.
 async function confirmSource() {
-  if (source.repo === DEFAULT_REPO || isSaved("widget.json")) return;
+  if ((source.repo === DEFAULT_REPO && !source.pr) || isSaved("widget.json")) return;
   const alert = new Alert();
-  alert.title = "Run code from another repo?";
+  alert.title = source.pr ? `Run code from pull request ${source.pr}?` : "Run code from another repo?";
   alert.message = `${source.id}\n\nIt can read everything Scriptable can, including saved keys. Continue only if you trust it.`;
   alert.addAction("Run");
   alert.addCancelAction("Cancel");
@@ -153,6 +159,10 @@ function appUrl() {
 
 async function show(widget) {
   if (!widget.url) widget.url = appUrl();
+  // Previews get a button that names the pull request and loads its latest version.
+  if (source.pr && !config.widgetFamily?.startsWith("accessory") && typeof widget.addRefreshButton === "function") {
+    widget.addRefreshButton(`↻ PR ${source.pr}`);
+  }
   if (config.runsInApp) await widget[`present${preview ?? "Medium"}`](); // widgets without an app view
   else Script.setWidget(widget);
 }

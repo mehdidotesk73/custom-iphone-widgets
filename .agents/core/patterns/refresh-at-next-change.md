@@ -10,6 +10,8 @@ Use whichever comes first: the next start or end, or a regular interval such as 
 
 `refreshAfterDate` is the earliest time iOS may refresh, not an appointment. The refresh can come noticeably later, so the content should stay sensible if it does. Very short intervals do not force frequent refreshes.
 
+iOS does not tell a script that someone is looking at the Home Screen, so a widget cannot load on sight. To load on demand, add `addRefreshButton()`, which fetches the latest code and data in place, or let the user tap through to the app view, which always loads the latest version when online.
+
 ## Example uses
 
 - Moving to the next itinerary item when the current one ends.

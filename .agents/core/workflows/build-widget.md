@@ -87,10 +87,24 @@ Never call `Script.complete()`: the loader still has work to do. Let errors thro
    for f in widgets/<widget-id>/*.json; do node -e 'JSON.parse(require("fs").readFileSync(process.argv[1]))' "$f" || echo "$f"; done
    ```
    Scriptable is neither a browser nor Node. Confirm any API you are unsure of at `https://scriptable.app/docs/reference/<name>/`. The `@types/scriptable-ios` npm package may lag behind the app.
-4. **Push.** The phone follows the branch named in `.agents/custom/project.md`. If the Setup table shows a preview widget, open a pull request for the change: the preview widget follows it, and merging makes it live. Otherwise, the user can merge the branch or set the widget's Parameter to `<widget-id>@<branch>`.
-
-   A preview has its own saved state and saved files, but not its own online services: a preview of a multiplayer widget uses the same database as the live one.
+4. **Push.** The phone follows the branch named in `.agents/custom/project.md`. For anything else, use a preview (see below).
 5. **Ask the user to look.** Running the loader in Scriptable offers the app view and previews for `DEFAULT_WIDGET`; for another widget, tap it on the Home Screen. Ask for a screenshot if the layout matters.
 6. **Repeat** until the user is happy. Record lasting preferences in `.agents/custom/project.md`.
+
+## Previewing a pull request
+
+Every pull request can have its own widget, next to the live one. Nothing needs to be set up on GitHub.
+
+1. Open a pull request for the change, if the user agrees to one.
+2. Give the user the exact Parameter: `<widget-id>@pr-<number>`. They either add another Scriptable widget with it or change the number on an existing preview widget. Scripts cannot add or remove Home Screen widgets.
+3. After each push, ask them to tap **↻ PR <number>** on the widget. It loads the newest version without waiting for iOS.
+4. After merging or closing, tell the user to remove the preview widget or reuse it. GitHub keeps closed pull requests, so it would go on showing the last version.
+
+Notes:
+
+- A preview has its own saved state and files, but shares online services: a multiplayer preview uses the same database as the live widget.
+- The refresh button takes some space at the bottom, so a tight layout looks slightly more cramped than it will once merged.
+- On a public repo, anyone can open a pull request. Only give the user a preview of one whose code you have reviewed. Later pushes to it run too.
+- Without a pull request, `<widget-id>@<branch>` shows any branch, but on a public repo it can be 5 minutes behind and has no added button.
 
 At a checkpoint, run `.agents/core/workflows/pattern-review.md`.

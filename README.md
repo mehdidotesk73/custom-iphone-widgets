@@ -19,7 +19,7 @@ Or follow [the setup steps](.agents/core/workflows/setup.md) yourself.
 1. One [loader](bootloader/loader.js), pasted into Scriptable once, downloads your widgets from your repo when iOS refreshes them. Each widget's Parameter says which one to show, so it handles as many as you like.
 2. If a download fails or a new version is broken, it shows the last version that worked.
 3. Tapping a widget opens its full-screen view in Scriptable.
-4. An optional second widget previews open pull requests before you merge them.
+4. Each pull request can have its own preview widget: add `@pr-12` to the Parameter to see pull request 12 before merging.
 5. Private repos work with a read-only token kept in the iOS Keychain.
 
 iOS decides when widgets refresh, so a change can take a while to reach the Home Screen. Running the loader in Scriptable shows it sooner.
